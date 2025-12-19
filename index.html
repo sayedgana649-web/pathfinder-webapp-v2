@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PathFinder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: auto; padding: 30px; background: white; min-height: 100vh; }
+    h1, h2 { text-align: center; }
+    p { line-height: 1.6; }
+    button { width: 100%; padding: 12px; margin-top: 20px; background: #4a6cf7; color: white; border: none; font-size: 16px; cursor: pointer; }
+    .question { margin-top: 20px; }
+    .option { margin: 10px 0; }
+    textarea { width: 100%; height: 80px; padding: 10px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Welcome -->
+  <div id="welcome">
+    <h1>PathFinder</h1>
+    <p>This is not a test. There are no right or wrong answers. This is simply a space to pause and listen to yourself.</p>
+    <button onclick="start()">Start</button>
+  </div>
+
+  <!-- Questions -->
+  <div id="questions" class="hidden">
+
+    <div class="question">
+      <p>1. When do you feel most like yourself?</p>
+      <div class="option"><input type="radio" name="q1" value="explorer"> When I try new things</div>
+      <div class="option"><input type="radio" name="q1" value="thinker"> When I think deeply</div>
+      <div class="option"><input type="radio" name="q1" value="builder"> When I create or build</div>
+      <div class="option"><input type="radio" name="q1" value="giver"> When I help others</div>
+    </div>
+
+    <div class="question">
+      <p>2. What confuses you the most right now?</p>
+      <textarea id="q2" placeholder="Write freely..."></textarea>
+    </div>
+
+    <div class="question">
+      <p>3. What activity makes you lose track of time?</p>
+      <div class="option"><input type="radio" name="q3" value="explorer"> Exploring new places</div>
+      <div class="option"><input type="radio" name="q3" value="thinker"> Reading or thinking deeply</div>
+      <div class="option"><input type="radio" name="q3" value="builder"> Building or creating</div>
+      <div class="option"><input type="radio" name="q3" value="giver"> Helping others</div>
+    </div>
+
+    <div class="question">
+      <p>4. What kind of challenge excites you the most?</p>
+      <div class="option"><input type="radio" name="q4" value="explorer"> Learning something new</div>
+      <div class="option"><input type="radio" name="q4" value="thinker"> Solving problems</div>
+      <div class="option"><input type="radio" name="q4" value="builder"> Making something tangible</div>
+      <div class="option"><input type="radio" name="q4" value="giver"> Supporting or teaching someone</div>
+    </div>
+
+    <div class="question">
+      <p>5. Which of these feelings do you notice the most?</p>
+      <div class="option"><input type="radio" name="q5" value="explorer"> Curiosity</div>
+      <div class="option"><input type="radio" name="q5" value="thinker"> Confusion</div>
+      <div class="option"><input type="radio" name="q5" value="builder"> Motivation to create</div>
+      <div class="option"><input type="radio" name="q5" value="giver"> Empathy</div>
+    </div>
+
+    <div class="question">
+      <p>6. Describe a moment recently when you felt truly yourself.</p>
+      <textarea id="q6" placeholder="Write freely..."></textarea>
+    </div>
+
+    <div class="question">
+      <p>7. What’s one thing you’ve always wanted to try but haven’t yet?</p>
+      <textarea id="q7" placeholder="Write freely..."></textarea>
+    </div>
+
+    <div class="question">
+      <p>8. If you could change one thing about your daily routine, what would it be?</p>
+      <textarea id="q8" placeholder="Write freely..."></textarea>
+    </div>
+
+    <button onclick="showResult()">See My Reflection</button>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="hidden">
+    <h2 id="title"></h2>
+    <p id="description"></p>
+    <p><strong>Next small step:</strong></p>
+    <p id="step"></p>
+  </div>
+
+</div>
+
+<script>
+function start() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("questions").classList.remove("hidden");
+}
+
+function showResult() {
+  // Initialize scores
+  let scores = { explorer:0, thinker:0, builder:0, giver:0 };
+
+  // List of question names for multiple choice
+  let qNames = ['q1','q3','q4','q5'];
+  qNames.forEach(q => {
+    let choice = document.querySelector('input[name="'+q+'"]:checked');
+    if(choice) scores[choice.value]++;
+  });
+
+  // Determine highest score
+  let maxScore = Math.max(...Object.values(scores));
+  let finalTypes = Object.keys(scores).filter(k => scores[k] === maxScore);
+  let finalChoice = finalTypes[0]; // if tie, take first
+
+  let title="", description="", step="";
+
+  if(finalChoice==="explorer"){
+    title="The Explorer";
+    description="You are curious and searching. Feeling lost does not mean you are weak—it means you are open.";
+    step="Try one new small experience this week, without pressure to decide anything.";
+  }
+  if(finalChoice==="thinker"){
+    title="The Thinker";
+    description="You reflect deeply and question everything. Sometimes clarity takes time.";
+    step="Write your thoughts for 10 minutes today without judging them.";
+  }
+  if(finalChoice==="builder"){
+    title="The Builder";
+    description="You feel alive when creating something real. Direction often comes through action.";
+    step="Start a tiny project, even if it feels imperfect.";
+  }
+  if(finalChoice==="giver"){
+    title="The Giver";
+    description="You care deeply about others. Remember that your needs matter too.";
+    step="Do one thing today just for yourself.";
+  }
+
+  document.getElementById("questions").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("title").innerText = title;
+  document.getElementById("description").innerText = description;
+  document.getElementById("step").innerText = step;
+}
+</script>
+
+</body>
+</html>
